@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream font-body text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display font-semibold tracking-tight; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  /* scroll-reveal (Reveal.jsx) */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1); }
+  .reveal-in { opacity: 1; transform: none; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_0_rgba(124,58,237,.14)]; }
+  details[open] > p { animation: fade-in .4s ease both; }
+  details > summary { list-style: none; }
+  details > summary::after { content: '+'; float: right; font-weight: 700; color: #7C3AED; transition: transform .3s; }
+  details[open] > summary::after { transform: rotate(45deg); }
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-violet text-white hover:-translate-y-0.5 hover:bg-violet-dark hover:shadow-lg hover:shadow-violet/30; }
+  .btn-ghost { @apply btn border-[1.5px] border-line bg-transparent text-ink hover:-translate-y-0.5 hover:bg-violet-soft; }
+  .chip { @apply inline-block rounded-full bg-violet-soft px-3.5 py-2 text-[13px] font-semibold text-[#5B21B6]; }
+  .eyebrow { @apply text-xs font-extrabold uppercase tracking-[.1em] text-violet; }
+  .card { @apply rounded-[28px] border border-line bg-white p-7; }
+  .input { @apply w-full rounded-2xl border-[1.5px] border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-[#9A8DB5] focus:border-violet focus:ring-4 focus:ring-violet/15; }
+  .input-error { @apply border-red-500 focus:border-red-500 focus:ring-red-500/15; }
+}
+
+/* Jinko animation pasand nahi (OS setting), unke liye sab band */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
