@@ -55,7 +55,7 @@ export function FormStatus({ status, serverError, onReset, successTitle, success
         </span>
         <h3 className="text-3xl text-mint-deep">{successTitle}</h3>
         <p className="max-w-md text-mint-deep/80">{successText}</p>
-        <button type="button" onClick={onReset} className="btn-ghost bg-white">Ek aur form bharein</button>
+        {/* <button type="button" onClick={onReset} className="btn-ghost bg-white">F</button> */}
       </div>
     );
   }

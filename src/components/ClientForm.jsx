@@ -9,7 +9,7 @@ export default function ClientForm() {
   const { values, errors, status, serverError, onChange, onSubmit, reset } = useEnquiryForm('client', INITIAL, validateClient);
 
   if (status === 'success') {
-    return <FormStatus status={status} onReset={reset} successTitle="Thank you! Enquiry mil gayi." successText="Hamari team 24 ghante ke andar aapse contact karegi." />;
+    return <FormStatus status={status} onReset={reset} successTitle="Thank you! for Enquiry ." successText="......." />;
   }
 
   return (

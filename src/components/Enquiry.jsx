@@ -4,8 +4,8 @@ import InfluencerForm from './InfluencerForm.jsx';
 import Reveal from './Reveal.jsx';
 
 const TABS = [
-  { id: 'client', label: 'I’m a Brand', sub: 'Campaign chahiye' },
-  { id: 'influencer', label: 'I’m a Creator', sub: 'Network join karna hai' },
+  { id: 'client', label: 'I’m a Brand', sub: ' ' },
+  { id: 'influencer', label: 'I’m a Creator', sub: '' },
 ];
 
 export default function Enquiry() {
