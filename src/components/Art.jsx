@@ -38,16 +38,31 @@ export const AVATARS = [
 ];
 
 /* ---------- Hero: reels screen (274 x 524) ---------- */
-export function ReelScreen(props) {
+export function ReelScreen({ overlay = false, ...props }) {
+  /* overlay=true: sirf icons/text (video ke upar). overlay=false: poori dummy screen (video na ho to). */
+  const text = overlay ? '#fff' : INK;
   return (
-    <svg viewBox="0 0 274 524" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Creator reel preview" {...props}>
-      <rect width="274" height="524" fill="#FFE9F1" />
-      <circle cx="40" cy="120" r="90" fill="#FFC2D4" />
-      <circle cx="250" cy="330" r="110" fill="#E1CFFF" />
-      <text x="20" y="46" fontFamily="Fredoka, sans-serif" fontWeight="600" fontSize="20" fill={INK}>Reels</text>
-      <rect x="226" y="30" width="26" height="20" rx="6" fill="none" stroke={INK} strokeWidth="2.5" />
-      <circle cx="137" cy="158" r="82" fill="none" stroke="#7C3AED" strokeWidth="5" strokeDasharray="14 8" />
-      <Avatar x="73" y="94" width="128" height="128" style="long" bg="#FFC2D4" round />
+    <svg viewBox="0 0 274 524" preserveAspectRatio="xMidYMid slice" role={overlay ? 'presentation' : 'img'} aria-label="Creator reel preview" {...props}>
+      {overlay ? (
+        <>
+          <defs>
+            <linearGradient id="reel-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".45" /><stop offset="1" stopColor="#000" stopOpacity="0" /></linearGradient>
+            <linearGradient id="reel-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".6" /></linearGradient>
+          </defs>
+          <rect width="274" height="90" fill="url(#reel-top)" />
+          <rect y="380" width="274" height="144" fill="url(#reel-bot)" />
+        </>
+      ) : (
+        <>
+          <rect width="274" height="524" fill="#FFE9F1" />
+          <circle cx="40" cy="120" r="90" fill="#FFC2D4" />
+          <circle cx="250" cy="330" r="110" fill="#E1CFFF" />
+          <circle cx="137" cy="158" r="82" fill="none" stroke="#7C3AED" strokeWidth="5" strokeDasharray="14 8" />
+          <Avatar x="73" y="94" width="128" height="128" style="long" bg="#FFC2D4" round />
+        </>
+      )}
+      <text x="20" y="46" fontFamily="Fredoka, sans-serif" fontWeight="600" fontSize="20" fill={text}>Reels</text>
+      <rect x="226" y="30" width="26" height="20" rx="6" fill="none" stroke={text} strokeWidth="2.5" />
       {/* side actions */}
       {[[246, 290, '12K'], [246, 352, '860'], [246, 414, '2.1K']].map(([x, y, t], i) => (
         <g key={i}>
@@ -55,15 +70,15 @@ export function ReelScreen(props) {
           {i === 0 && <path d={`M${x} ${y + 7} l-8 -8 a5 5 0 0 1 8 -7 a5 5 0 0 1 8 7z`} fill="#FF5C8A" />}
           {i === 1 && <path d={`M${x - 8} ${y - 6} h16 v10 h-8 l-5 5 v-5 h-3z`} fill={INK} />}
           {i === 2 && <path d={`M${x - 8} ${y + 2} l16 -8 l-5 16 l-3 -6z`} fill={INK} />}
-          <text x={x} y={y + 31} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="10" fill={INK}>{t}</text>
+          <text x={x} y={y + 31} textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="10" fill={text}>{t}</text>
         </g>
       ))}
       {/* caption */}
       <circle cx="34" cy="442" r="14" fill="#B8F2E6" />
-      <text x="56" y="447" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="13" fill={INK}>@buzzmint.creator</text>
-      <rect x="20" y="464" width="170" height="9" rx="4.5" fill={INK} opacity=".75" />
-      <rect x="20" y="482" width="120" height="9" rx="4.5" fill={INK} opacity=".4" />
-      <rect x="20" y="508" width="234" height="4" rx="2" fill="#fff" />
+      <text x="56" y="447" fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="13" fill={text}>@buzzmint.creator</text>
+      <rect x="20" y="464" width="170" height="9" rx="4.5" fill={text} opacity={overlay ? '.85' : '.75'} />
+      <rect x="20" y="482" width="120" height="9" rx="4.5" fill={text} opacity={overlay ? '.55' : '.4'} />
+      <rect x="20" y="508" width="234" height="4" rx="2" fill={overlay ? '#fff' : '#fff'} opacity={overlay ? '.4' : '1'} />
       <rect x="20" y="508" width="96" height="4" rx="2" fill="#7C3AED" />
     </svg>
   );

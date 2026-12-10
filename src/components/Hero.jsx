@@ -1,6 +1,32 @@
-import { PlayIcon } from './Icons.jsx';
 import Navbar from './Navbar.jsx';
+import { useState } from 'react';
 import { ReelScreen } from './Art.jsx';
+
+/* Poori phone screen mein video. File: public/video/Header video.mp4  ->  URL: /video/Header%20video.mp4
+   Video load na ho (file missing / format issue) to dummy SVG screen dikhti rehti hai. */
+const SCREEN_VIDEO = encodeURI('/video/Header video.mp4');
+const SCREEN = 'absolute inset-0 h-full w-full overflow-hidden rounded-[38px]';
+
+function PhoneScreen() {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <ReelScreen className={SCREEN} />;
+  return (
+    <>
+      <video
+        className={`${SCREEN} bg-ink object-cover`}
+        src={SCREEN_VIDEO}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label="BuzzMint creator video"
+        onError={() => setFailed(true)}
+      />
+      <ReelScreen overlay className={`${SCREEN} pointer-events-none`} />
+    </>
+  );
+}
 
 export default function Hero() {
   return (
@@ -27,12 +53,7 @@ export default function Hero() {
           <div className="relative mx-auto w-full max-w-[340px] animate-fade-up py-6 [animation-delay:200ms]">
             <div className="animate-float-slow">
               <div className="relative mx-auto grid h-[540px] w-[290px] place-items-center rounded-[48px] border-8 border-ink bg-white shadow-pop">
-                {/* TODO: <ReelScreen /> hata kar yahan apni <video> ya <img> lagao */}
-                <ReelScreen className="absolute inset-0 h-full w-full overflow-hidden rounded-[38px]" />
-                <span className="relative grid h-20 w-20 place-items-center rounded-full bg-violet text-white">
-                  <span className="absolute inset-0 animate-ring rounded-full bg-violet" aria-hidden="true" />
-                  <span className="relative"><PlayIcon size={30} /></span>
-                </span>
+                <PhoneScreen />
               </div>
             </div>
             {/* Teeno stickers ghoomte rehte hain (drift), aur "Create. Connect. Grow." ke words slide hote hain */}
