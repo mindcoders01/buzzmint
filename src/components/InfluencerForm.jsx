@@ -9,7 +9,7 @@ export default function InfluencerForm() {
   const { values, errors, status, serverError, onChange, onSubmit, reset } = useEnquiryForm('influencer', INITIAL, validateInfluencer);
 
   if (status === 'success') {
-    return <FormStatus status={status} onReset={reset} successTitle="Welcome aboard! Profile mil gayi." successText="Hamari team aapki profile review karke aapse contact karegi." />;
+    return <FormStatus status={status} onReset={reset} successTitle="Welcome BuzzMint!" successText="" />;
   }
 
   return (
