@@ -18,7 +18,7 @@ export default function App() {
       <AiVideo />
       <Network />
       <Process />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <Faq />
       <Enquiry />
       <Footer />

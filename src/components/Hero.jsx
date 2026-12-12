@@ -42,7 +42,7 @@ export default function Hero() {
               Content that makes people <span className="text-violet">smile</span>, share and buy.
             </h1>
             <p className="max-w-md animate-fade-up text-lg leading-relaxed text-muted [animation-delay:240ms]">
-              BuzzMint turns creative ideas into meaningful digital experiences with creators, UGC and AI video.
+             BuzzMint works with a network of 50,000+ creators in 30+ cities to make UGC videos, AI videos, memes and influencer campaigns for your brand.
             </p>
             <div className="flex animate-fade-up flex-wrap gap-3 [animation-delay:360ms]">
               <a href="#services" className="btn-primary">Explore services</a>
@@ -57,7 +57,7 @@ export default function Hero() {
               </div>
             </div>
             {/* Teeno stickers ghoomte rehte hain (drift), aur "Create. Connect. Grow." ke words slide hote hain */}
-            <span className="absolute left-0 top-12"><span className="block animate-drift-a rounded-full bg-pinky-soft px-4 py-2.5 text-sm font-extrabold shadow-soft">5000+ creators</span></span>
+            <span className="absolute left-0 top-12"><span className="block animate-drift-a rounded-full bg-pinky-soft px-4 py-2.5 text-sm font-extrabold shadow-soft">50000+ creators</span></span>
             <span className="absolute bottom-20 right-0"><span className="block animate-drift-b rounded-full bg-mint px-4 py-2.5 text-sm font-extrabold shadow-soft [animation-delay:-2s]">30+ cities</span></span>
             <span className="absolute -right-2 top-56">
               <span className="block animate-drift-c rounded-full bg-sun px-5 shadow-soft [animation-delay:-1s]" aria-label="Create. Connect. Grow.">
